@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>MY2K JET | Download Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --red: #ed2338;
+  --blue: #168aff;
+  --dark: #090b12;
+  --panel: #141824;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #ed233822, transparent 35%),
+    radial-gradient(circle at 85% 30%, #168aff22, transparent 35%);
+  z-index: -1;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.brand {
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--red);
+}
+
+.status {
+  font-size: 12px;
+  color: #72ffad;
+  letter-spacing: 2px;
+}
+
+.hero {
+  margin-top: 25px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #090b12 5%, #090b12d9 48%, #090b1240),
+    url('assets/my2k-banner.jpg') center/cover;
+}
+
+.hero-content {
+  padding: 40px;
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.tag {
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.05;
+  margin: 15px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  color: #c1c5d1;
+  font-size: 19px;
+}
+
+.edition {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 17px;
+  border: 1px solid var(--red);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  margin: 35px 0 15px;
+  letter-spacing: 2px;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.art-card {
+  position: relative;
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #ffffff18;
+}
+
+.art-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.art-card:hover img {
+  transform: scale(1.08);
+}
+
+.art-card .name {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 22px 10px 10px;
+  background: linear-gradient(transparent, #000e);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.requirements {
+  margin-top: 35px;
+  background: var(--panel);
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.requirements h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: 21px;
+}
+
+.subtitle {
+  color: #aab0bf;
+  margin: 8px 0 22px;
+  font-size: 16px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #0b0e17;
+  border: 1px solid #ffffff17;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.task-icon {
+  font-size: 28px;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info strong {
+  font-size: 18px;
+}
+
+.task-info p {
+  color: #aab0bf;
+  font-size: 14px;
+}
+
+.action {
+  text-decoration: none;
+  color: white;
+  background: #242c3e;
+  border: 1px solid #ffffff25;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.youtube {
+  background: #d91d30;
+}
+
+.facebook {
+  background: #1877f2;
+}
+
+.confirm {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 13px;
+  background: #0b0e17;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.confirm input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--red);
+}
+
+.download-area {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.download-btn {
+  display: block;
+  padding: 17px;
+  background: linear-gradient(100deg, #ed2338, #a70d29);
+  color: white;
+  font-family: Orbitron, sans-serif;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 17px;
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px #ed233855;
+}
+
+.download-btn:disabled,
+.download-btn.locked {
+  background: #343a48;
+  color: #89909e;
+  pointer-events: none;
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#message {
+  color: #ffbd52;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.feature {
+  padding: 17px;
+  background: #141824;
+  border: 1px solid #ffffff15;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.feature strong {
+  display: block;
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+.feature p {
+  margin-top: 6px;
+  color: #aab0bf;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 25px 0;
+  text-align: center;
+  border-top: 1px solid #ffffff17;
+  color: #858b99;
+  font-size: 14px;
+}
+
+footer strong {
+  color: white;
+}
+
+@media(max-width:650px) {
+  .hero {
+    min-height: 320px;
+  }
+
+  .hero-content {
+    padding: 25px;
+  }
+
+  .art-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .art-card {
+    height: 165px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .action {
+    margin-left: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+  <div class="brand">MY2K <span>JET</span></div>
+  <div class="status">● OFFICIAL DOWNLOAD PORTAL</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">MY2K JET PRESENTS</div>
+    <h1>ANIME <span>X</span><br>NBA</h1>
+    <p>One game. Multiple universes. One ultimate roster.</p>
+    <div class="edition">MY2K ANIME × NBA ROSTER</div>
+  </div>
+</section>
+
+<!-- CHARACTER SHOWCASE -->
+<h2 class="section-title">THE <span>UNIVERSES</span></h2>
+
+<div class="art-grid">
+
+  <div class="art-card">
+    <img src="assets/sakuragi.jpg" alt="Hanamichi Sakuragi">
+    <div class="name">HANAMICHI SAKURAGI</div>
+  </div>
+
+  <div class="art-card">
+    <img src="assets/kuroko.jpg" alt="Tetsuya Kuroko">
+    <div class="name">TETSUYA KUROKO</div>
+  </div>
+
+  <div class="art-card">
+    <img src="assets/lebron.jpg" alt="LeBron James">
+    <div class="name">NBA SUPERSTARS</div>
+  </div>
+
+  <div class="art-card">
+    <img src="assets/curry.jpg" alt="Stephen Curry">
+    <div class="name">NBA LEGENDS</div>
+  </div>
+
+</div>
+
+<!-- FEATURES -->
+<h2 class="section-title">WHAT'S <span>INSIDE?</span></h2>
+
+<div class="features">
+  <div class="feature">
+    <strong>MY2K ANIME</strong>
+    <p>Anime teams and cyberfaces</p>
+  </div>
+  <div class="feature">
+    <strong>NBA ROSTER</strong>
+    <p>Updated NBA roster</p>
+  </div>
+  <div class="feature">
+    <strong>MY2K EXPERIENCE</strong>
+    <p>Custom mods and features</p>
+  </div>
+</div>
+
+<!-- UNLOCK REQUIREMENTS -->
+<section class="requirements">
+
+  <h2>UNLOCK YOUR DOWNLOAD</h2>
+  <p class="subtitle">
+    Support MY2K JET before accessing the latest package.
+    Complete both steps below!
+  </p>
+
+  <div class="task">
+    <div class="task-icon">▶️</div>
+    <div class="task-info">
+      <strong>STEP 01 — YOUTUBE</strong>
+      <p>Subscribe to the official MY2K JET channel.</p>
+    </div>
+    <a class="action youtube"
+       href="https://youtube.com/@mytwokeyjet?si=AYIhaQZykB8Ou67W"
+       target="_blank" rel="noopener">
+       SUBSCRIBE
+    </a>
+  </div>
+
+  <div class="task">
+    <div class="task-icon">👍</div>
+    <div class="task-info">
+      <strong>STEP 02 — FACEBOOK</strong>
+      <p>Like the official MY2K JET release post.</p>
+    </div>
+    <a class="action facebook"
+       href="https://www.facebook.com/share/p/1ECnuh2NQ9/"
+       target="_blank" rel="noopener">
+       LIKE POST
+    </a>
+  </div>
+
+  <label class="confirm">
+    <input type="checkbox" id="youtubeCheck">
+    I have subscribed to the MY2K JET YouTube channel.
+  </label>
+
+  <label class="confirm">
+    <input type="checkbox" id="facebookCheck">
+    I have liked the official MY2K JET Facebook post.
+  </label>
+
+  <div class="download-area">
+    <a id="downloadBtn"
+       class="download-btn locked"
+       href="#"
+       target="_blank"
+       rel="noopener"
+       aria-disabled="true"
+       onclick="if(this.getAttribute('aria-disabled') === 'true') return false;">
+       🔒 COMPLETE BOTH STEPS TO UNLOCK
+    </a>
+
+    <p id="message">Complete both requirements to unlock your download.</p>
+  </div>
+
+</section>
+
+<footer>
+  <strong>MY2K JET</strong> © 2026<br>
+  ANIME × NBA — BUILT FOR THE COMMUNITY<br><br>
+  Special thanks to all NBA2K modders, creators and contributors.
+  <br><br>
+  <span>UNOFFICIAL FAN-MADE MODDING PROJECT</span>
+</footer>
+
+</div>
+
+<script>
+const youtubeCheck = document.getElementById('youtubeCheck');
+const facebookCheck = document.getElementById('facebookCheck');
+const downloadBtn = document.getElementById('downloadBtn');
+const message = document.getElementById('message');
+
+const downloadLink =
+'https://www.mediafire.com/file/97lxhdzo6yuu5gf/MY2K_JET.zip/file?action=check';
+
+function updateUnlock() {
+
+  const youtubeDone = youtubeCheck.checked;
+  const facebookDone = facebookCheck.checked;
+
+  if (youtubeDone && facebookDone) {
+
+    downloadBtn.href = downloadLink;
+    downloadBtn.classList.remove('locked');
+    downloadBtn.setAttribute('aria-disabled', 'false');
+
+    downloadBtn.innerHTML = '🔓 DOWNLOAD MY2K JET NOW';
+
+    message.textContent =
+    'SUCCESS! Your download is now unlocked. Enjoy MY2K JET!';
+
+    message.style.color = '#72ffad';
+
+  } else {
+
+    downloadBtn.href = '#';
+    downloadBtn.classList.add('locked');
+    downloadBtn.setAttribute('aria-disabled', 'true');
+
+    downloadBtn.innerHTML =
+    '🔒 COMPLETE BOTH STEPS TO UNLOCK';
+
+    message.textContent =
+    'Please complete both requirements before downloading.';
+
+    message.style.color = '#ffbd52';
+  }
+}
+
+youtubeCheck.addEventListener('change', updateUnlock);
+facebookCheck.addEventListener('change', updateUnlock);
+</script>
+
+</body>
+</html>
